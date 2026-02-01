@@ -1,0 +1,12 @@
+<mat-grid-list cols="2" rowHeight="2:1" gutterSize="16px">
+
+  <mat-grid-tile *ngFor="let card of cards">
+    <mat-card class="stat-card">
+      <mat-card-title>{{ card.title }}</mat-card-title>
+      <mat-card-content>
+        <h1>{{ card.value }}</h1>
+      </mat-card-content>
+    </mat-card>
+  </mat-grid-tile>
+
+</mat-grid-list>
