@@ -1,0 +1,16 @@
+.w-100{
+    width:100%;
+}
+
+mat-dialog-content{
+    min-width:380px;
+    padding-top:10px;
+}
+
+mat-form-field{
+    margin-bottom:10px;
+}
+
+mat-spinner{
+    display:inline-block;
+}

@@ -2,58 +2,86 @@
 
   <!-- LEFT -->
   <div class="left">
-    <button
-      mat-icon-button
-      class="menu-btn"
-      (click)="toggleSidenav()"
-    >
+
+    <button mat-icon-button class="menu-btn" (click)="toggleSidenav()">
       <mat-icon>menu</mat-icon>
     </button>
+    <span class="logo">
+      MyAdmin
+    </span>
 
-    <span class="logo">MyAdmin</span>
   </div>
+
 
   <!-- CENTER -->
   <nav class="nav-links">
+
     <a mat-button routerLink="/Dashboard" routerLinkActive="active">
       Dashboard
     </a>
-    <a mat-button routerLink="/Times" routerLinkActive="active">
+
+    <a *ngIf="isLoggedIn$ | async" mat-button routerLink="/Times" routerLinkActive="active">
       Times
     </a>
+
     <a mat-button routerLink="/Reports" routerLinkActive="active">
       Reports
     </a>
+
   </nav>
+
 
   <span class="spacer"></span>
 
-  <!-- RIGHT -->
-  <button
-    mat-icon-button
-    [matMenuTriggerFor]="userMenu"
-  >
-    <img
-      class="avatar"
-      src="https://i.pravatar.cc/40"
-      alt="user"
-    />
-  </button>
 
-  <mat-menu #userMenu="matMenu">
-    <button mat-menu-item>
-      <mat-icon>person</mat-icon>
-      Profile
+  <!-- RIGHT -->
+
+  <ng-container *ngIf="isLoggedIn$ | async; else loginButton">
+
+    <button mat-icon-button [matMenuTriggerFor]="userMenu">
+
+      <img class="avatar" src="https://i.pravatar.cc/40" alt="user">
+
     </button>
-    <button mat-menu-item>
-      <mat-icon>settings</mat-icon>
-      Settings
+
+
+    <mat-menu #userMenu="matMenu">
+
+      <button mat-menu-item>
+
+        <mat-icon>person</mat-icon>
+
+        Profile
+
+      </button>
+
+
+      <button mat-menu-item (click)="logout()">
+
+        <mat-icon>logout</mat-icon>
+
+        Logout
+
+      </button>
+
+    </mat-menu>
+
+  </ng-container>
+
+
+  <ng-template #loginButton>
+
+    <button mat-raised-button color="accent" (click)="openLoginDialog()">
+
+      <mat-icon>
+        login
+      </mat-icon>
+
+      Login
+
     </button>
-    <mat-divider></mat-divider>
-    <button mat-menu-item>
-      <mat-icon>logout</mat-icon>
-      Logout
-    </button>
-  </mat-menu>
+
+  </ng-template>
+
 
 </mat-toolbar>

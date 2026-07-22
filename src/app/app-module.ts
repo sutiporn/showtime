@@ -20,16 +20,21 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatTableModule } from '@angular/material/table';
 import { MatPaginatorModule } from '@angular/material/paginator';
-import {provideNativeDateAdapter} from '@angular/material/core';
-import {MatInputModule} from '@angular/material/input';
-
+import { provideNativeDateAdapter } from '@angular/material/core';
+import { MatInputModule } from '@angular/material/input';
+import { LoginDialog } from './shared/login-dialog/login-dialog';
+import { MatDialogModule } from '@angular/material/dialog';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import {MatCheckboxModule} from '@angular/material/checkbox';
 @NgModule({
   declarations: [
     App,
     TopBar,
     Dashboard,
     TimeComponent,
-    Report
+    Report,
+    LoginDialog
   ],
   imports: [
     BrowserModule,
@@ -47,7 +52,11 @@ import {MatInputModule} from '@angular/material/input';
     MatTableModule,
     FormsModule,
     MatPaginatorModule,
-    MatInputModule
+    MatInputModule,
+    MatDialogModule,
+    ReactiveFormsModule,
+    MatProgressSpinnerModule,
+    MatCheckboxModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
