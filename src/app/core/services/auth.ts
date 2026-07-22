@@ -11,7 +11,7 @@ export interface LoginRequest {
 
 export interface LoginResponse {
   token: string;
-  username: string;
+  name: string;
   role: string;
 }
 
@@ -42,7 +42,7 @@ export class Auth {
         tap(res => {
       
             localStorage.setItem('jwt', res.token);
-            localStorage.setItem('username', res.username);
+            localStorage.setItem('username', res.name);
             localStorage.setItem('role', res.role);
           
 

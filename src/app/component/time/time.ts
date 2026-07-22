@@ -4,7 +4,7 @@ import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { Timeservice } from '../../service/timeservice';
 import { MatDatepickerInputEvent } from '@angular/material/datepicker';
-
+import { BreakpointObserver } from '@angular/cdk/layout';
 import { format } from 'date-fns';
 
 @Component({
@@ -23,14 +23,25 @@ export class TimeComponent implements OnInit {
   @ViewChild(MatPaginator, { static: true }) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
   public selected: Date = new Date();
-  constructor(private service: Timeservice) {
+
+  constructor(private service: Timeservice,private breakpointObserver: BreakpointObserver) {
     this.date = this.now;
     console.log(this.date);
     this.getTimeList();
   }
 
   ngOnInit() {
+ this.breakpointObserver
+      .observe('(max-width:768px)')
+      .subscribe(result => {
 
+          if(result.matches){
+              this.displayedColumns = ['name','date','dateInOut'];
+          }else{
+              this.displayedColumns = ['no','id','name','date','dateInOut'];
+          }
+
+      });
   }
   ngAfterViewInit() {
     this.dataSource.paginator = this.paginator;

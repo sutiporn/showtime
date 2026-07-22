@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { Dashboard } from './component/dashboard/dashboard';
 import { Report } from './component/report/report';
 import { authGuard } from './core/guards/auth-guard';
+import { TimeComponent } from './component/time/time';
 
 const routes: Routes = [
   { path: '', redirectTo: 'Dashboard', pathMatch: 'full' },
@@ -11,9 +12,8 @@ const routes: Routes = [
     path: 'Dashboard', component: Dashboard
   },
   {
-    path: 'Times',
-    loadComponent: () =>
-      import('./component/time/time').then(m => m.TimeComponent),
+     path: 'Times',
+    component: TimeComponent,
     canActivate: [authGuard]
   },
   {

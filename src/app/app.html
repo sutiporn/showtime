@@ -1,2 +1,40 @@
-<app-top-bar></app-top-bar>
-<router-outlet></router-outlet>
+<mat-sidenav-container class="app-container">
+
+    <mat-sidenav #sidenav mode="over">
+        <div class="menu-header">
+
+            <div class="avatar">
+                {{ initials }}
+            </div>
+        </div>
+
+        <mat-divider></mat-divider>
+        <mat-nav-list>
+
+            <a mat-list-item routerLink="/Dashboard" (click)="sidenav.close()">
+                Dashboard
+            </a>
+
+            <a mat-list-item routerLink="/Times" (click)="sidenav.close()">
+                Times
+            </a>
+
+            <a mat-list-item routerLink="/Reports" (click)="sidenav.close()">
+                Reports
+            </a>
+
+        </mat-nav-list>
+
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+
+        <app-top-bar (menuClick)="sidenav.toggle()"></app-top-bar>
+
+        <div class="router-content">
+            <router-outlet></router-outlet>
+        </div>
+
+    </mat-sidenav-content>
+
+</mat-sidenav-container>

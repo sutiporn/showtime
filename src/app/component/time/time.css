@@ -1,49 +1,108 @@
 /* Structure */
 .example-container {
-    position: relative;
-  }
-  
-  .example-table-container {
-    position: relative;
-    min-height: 200px;
-    max-height: 400px;
-    overflow: auto;
-  }
-  
-  table {
-    width: 100%;
-  }
-  
-  .example-loading-shade {
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 56px;
-    right: 0;
-    background: rgba(0, 0, 0, 0.15);
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  
-  .example-rate-limit-reached {
-    max-width: 360px;
-    text-align: center;
-  }
-  
-  /* Column Widths */
-  .mat-column-number,
-  .mat-column-state {
-    max-width: 64px;
-  }
-  
-  .mat-column-created {
-    max-width: 124px;
-  }
-  .my-custom-fab {
+  position: relative;
+}
+
+.example-table-container {
+  position: relative;
+  min-height: 200px;
+  max-height: 400px;
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+}
+
+.example-loading-shade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 56px;
+  right: 0;
+  background: rgba(0, 0, 0, 0.15);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.example-rate-limit-reached {
+  max-width: 360px;
+  text-align: center;
+}
+
+/* Column Widths */
+.mat-column-number,
+.mat-column-state {
+  max-width: 64px;
+}
+
+.mat-column-created {
+  max-width: 124px;
+}
+
+.my-custom-fab {
   background-color: orange;
 }
+
 mat-form-field {
   width: 100%;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.container-fluid {
+  padding: 16px;
+}
+
+/* mat-form-field {
+  width: 100%;
+}
+
+.card {
+  margin-bottom: 20px;
+}
+
+.my-custom-fab {
+  width: 100%;
+}
+
+table {
+  min-width: 850px;
+}
+
+.mat-column-no {
+  width: 70px;
+}
+
+.mat-column-id {
+  width: 100px;
+}
+
+.mat-column-name {
+  min-width: 220px;
+}
+
+.mat-column-date {
+  min-width: 140px;
+}
+
+.mat-column-dateInOut {
+  min-width: 220px;
+} */
+
+@media (max-width:768px) {
+
+  .mat-column-no,
+  .mat-column-id {
+    display: none;
+  }
+::ng-deep .mat-mdc-table .mat-mdc-cell {
+  padding: 0 6px !important;
+}
+
 }

@@ -1,31 +1,56 @@
 .topbar {
   height: 64px;
-  padding: 0 20px;
+  padding: 0 16px;
   background: linear-gradient(135deg, #f87408, #2a5298);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+  display: flex;
+  align-items: center;
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
-/* layout */
+/* Left */
 .left {
   display: flex;
   align-items: center;
+  min-width: 0;
   gap: 12px;
 }
 
 .logo {
   font-size: 1.2rem;
   font-weight: 600;
-  letter-spacing: 0.5px;
+  letter-spacing: .5px;
+  color: white;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
+/* Spacer */
 .spacer {
   flex: 1;
 }
 
-/* nav */
+/* Navigation */
+.nav-links {
+  display: flex;
+  align-items: center;
+  margin-left: 24px;
+  gap: 8px;
+}
+
 .nav-links a {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, .85);
   font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #fff;
 }
 
 .nav-links a.active {
@@ -33,29 +58,36 @@
 }
 
 .nav-links a.active::after {
-  content: '';
+  content: "";
   display: block;
   height: 3px;
   margin-top: 4px;
-  background-color: #ffdd57;
+  background: #ffdd57;
   border-radius: 2px;
 }
 
-/* avatar */
+/* Avatar */
 .avatar {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.6);
+  border: 2px solid rgba(255, 255, 255, .7);
+  object-fit: cover;
 }
 
-/* menu button (mobile) */
+/* Menu */
 .menu-btn {
   display: none;
 }
 
-/* responsive */
-@media (max-width: 768px) {
+/* ---------------- Tablet ---------------- */
+
+@media (max-width: 992px) {
+
+  .topbar {
+    padding: 0 12px;
+  }
+
   .nav-links {
     display: none;
   }
@@ -63,4 +95,31 @@
   .menu-btn {
     display: inline-flex;
   }
+
+
+}
+
+/* ---------------- Mobile ---------------- */
+
+@media (max-width: 576px) {
+
+  .topbar {
+    height: 56px;
+    padding: 0 8px;
+  }
+
+  .logo {
+    font-size: 16px;
+    max-width: 140px;
+  }
+
+  .avatar {
+    width: 34px;
+    height: 34px;
+  }
+
+  .left {
+    gap: 8px;
+  }
+
 }

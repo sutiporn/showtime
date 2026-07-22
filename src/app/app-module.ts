@@ -27,6 +27,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import {MatCheckboxModule} from '@angular/material/checkbox';
+import {MatListModule} from '@angular/material/list';
 @NgModule({
   declarations: [
     App,
@@ -56,7 +57,8 @@ import {MatCheckboxModule} from '@angular/material/checkbox';
     MatDialogModule,
     ReactiveFormsModule,
     MatProgressSpinnerModule,
-    MatCheckboxModule
+    MatCheckboxModule,
+    MatListModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),

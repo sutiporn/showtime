@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, EventEmitter, inject, Output } from '@angular/core';
 import { LoginDialog } from '../../shared/login-dialog/login-dialog';
 import { MatDialog } from '@angular/material/dialog';
 import { Auth } from '../../core/services/auth';
@@ -17,15 +17,21 @@ export class TopBar {
 
   isLoggedIn$ = this.auth.isLoggedIn$;
   username = "";
+    @Output()  menuClick = new EventEmitter<void>();
+
+  toggleSidenav() {
+    this.menuClick.emit();
+  }
   ngOnInit() {
 
     this.username = this.auth.getUsername();
 
   }
-  toggleSidenav() {
-    // เชื่อมกับ MatSidenav ใน layout หลัก
-    console.log('toggle sidenav');
-  }
+  // toggleSidenav() {
+  //   // เชื่อมกับ MatSidenav ใน layout หลัก
+  //    this.sidenav.toggle();
+  //   console.log('toggle sidenav');
+  // }
 
   logout() {
 
