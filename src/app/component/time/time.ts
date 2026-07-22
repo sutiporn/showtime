@@ -40,7 +40,6 @@ export class TimeComponent implements OnInit {
           }else{
               this.displayedColumns = ['no','id','name','date','dateInOut'];
           }
-
       });
   }
   ngAfterViewInit() {
